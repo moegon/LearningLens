@@ -9,11 +9,14 @@
 
 ## Current state
 
-The repository implements the first offline Pattern Pathfinder slice, shared iOS/macOS SwiftUI shell, and an optional FastAPI summary service. The camera feature is intentionally absent. The backend defaults to a deterministic provider and requires explicit configuration before calling OpenAI.
+The repository implements an offline multi-activity session (Pattern Pathfinder, Path Trace, Dot Tap), shared iOS/macOS SwiftUI shell, session observation merger with next-activity adaptations, and an optional FastAPI summary service. Projective/psychiatric tools are refused. The camera feature is intentionally absent. The backend defaults to a deterministic provider and requires explicit configuration before calling OpenAI.
+
+The root README is aligned to the BUILD FOR GOOD submission rubric (what / who / how used / Codex / how to run). Demo distribution aims for a TestFlight open invitation; track the live URL in `docs/codex/demo.md` and `docs/codex/submission-reply.md`.
 
 ## Next safe story
 
-Add a practice round and educator-controlled session reset, then run VoiceOver and keyboard-accessibility checks. Do not broaden the scoring claims or add persistence.
+1. ~~Publish TestFlight open invite~~ — https://testflight.apple.com/join/e3Q3mtsz (documented in README + `docs/codex/demo.md`).
+2. Add a practice round and educator-controlled session reset, then run VoiceOver and keyboard-accessibility checks. Do not broaden the scoring claims or add persistence.
 
 ## BMAD
 

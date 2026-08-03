@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1CD7B5F2FED19DCF1FBB07E2 /* PatternActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */; };
+		2A92D84A4A2E844395F110D7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2363407A8E7BA4269E4F677 /* ProfileView.swift */; };
+		324FF26D9257B4DA8946E34A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A47447DF8741CFD2225D48 /* RootView.swift */; };
+		926815C1BBD400B610B307B0 /* LearningLensCore in Frameworks */ = {isa = PBXBuildFile; productRef = 008DB93C8721E49EFE50EFC4 /* LearningLensCore */; };
+		9B2DB07E1E751ACA578A38CE /* LearningLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829474370C61574FD607FB9A /* LearningLensApp.swift */; };
+		AB3FB75181EF863D55B2676F /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6E8102744705176D62483D /* WelcomeView.swift */; };
+		B01F3751397ED4F6D0E422BB /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6E8102744705176D62483D /* WelcomeView.swift */; };
+		B5F788919845EF5D5DDA2527 /* LearningLensCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8E9E827267440F8CB0E5CE0E /* LearningLensCore */; };
+		D5A0B2AC25FF3E48A741587E /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2363407A8E7BA4269E4F677 /* ProfileView.swift */; };
+		D712C2AF6E5B7245308A3C39 /* PatternActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */; };
+		E0E51EC219AA1632AD98F943 /* LearningLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829474370C61574FD607FB9A /* LearningLensApp.swift */; };
+		EF91C7B30CFC71F5C6B9973B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A47447DF8741CFD2225D48 /* RootView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0588B8AEFE752ABCA6A0D451 /* LearningLensiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LearningLensiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternActivityView.swift; sourceTree = "<group>"; };
+		407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearningLensMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		829474370C61574FD607FB9A /* LearningLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningLensApp.swift; sourceTree = "<group>"; };
+		8BCB877C1F52D5A28F845656 /* LearningLensCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LearningLensCore; path = apple/Packages/LearningLensCore; sourceTree = SOURCE_ROOT; };
+		B2363407A8E7BA4269E4F677 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		DF6E8102744705176D62483D /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		F6A47447DF8741CFD2225D48 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E0B853251DDB63B162206CCC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				926815C1BBD400B610B307B0 /* LearningLensCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F9EFD888E7903CA5C2F4ADB6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B5F788919845EF5D5DDA2527 /* LearningLensCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		02FEEC204229B68898DC8FCC = {
+			isa = PBXGroup;
+			children = (
+				E7282E6AF5D3FD3EAC9CE841 /* apple */,
+				89B5E9C18521A8DAD6EBDF1B /* Packages */,
+				3D5963145F6EE8735C8C6B48 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3D5963145F6EE8735C8C6B48 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0588B8AEFE752ABCA6A0D451 /* LearningLensiOS.app */,
+				407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		89B5E9C18521A8DAD6EBDF1B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8BCB877C1F52D5A28F845656 /* LearningLensCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		E7282E6AF5D3FD3EAC9CE841 /* apple */ = {
+			isa = PBXGroup;
+			children = (
+				FE754F97B49D98FBD9A8F2A4 /* App */,
+			);
+			path = apple;
+			sourceTree = "<group>";
+		};
+		FE754F97B49D98FBD9A8F2A4 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				829474370C61574FD607FB9A /* LearningLensApp.swift */,
+				23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */,
+				B2363407A8E7BA4269E4F677 /* ProfileView.swift */,
+				F6A47447DF8741CFD2225D48 /* RootView.swift */,
+				DF6E8102744705176D62483D /* WelcomeView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		074582235A20D2225FEA7157 /* LearningLensMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 816DF570283568EF67F32CD1 /* Build configuration list for PBXNativeTarget "LearningLensMac" */;
+			buildPhases = (
+				7AB9BFF08322CA730A2F4EA2 /* Sources */,
+				E0B853251DDB63B162206CCC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LearningLensMac;
+			packageProductDependencies = (
+				008DB93C8721E49EFE50EFC4 /* LearningLensCore */,
+			);
+			productName = LearningLensMac;
+			productReference = 407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4908CB9EC8F2A03FF7E3D279 /* LearningLensiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BB334BAC6261911278A6653 /* Build configuration list for PBXNativeTarget "LearningLensiOS" */;
+			buildPhases = (
+				558A00034D465F318454EE49 /* Sources */,
+				F9EFD888E7903CA5C2F4ADB6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LearningLensiOS;
+			packageProductDependencies = (
+				8E9E827267440F8CB0E5CE0E /* LearningLensCore */,
+			);
+			productName = LearningLensiOS;
+			productReference = 0588B8AEFE752ABCA6A0D451 /* LearningLensiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7E6EA22F5A971F7E093FE9BE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 7D73BEB3DF075E5B191D59B2 /* Build configuration list for PBXProject "LearningLens" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 02FEEC204229B68898DC8FCC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				00F2FA6906C61260BE8A87C1 /* XCLocalSwiftPackageReference "apple/Packages/LearningLensCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3D5963145F6EE8735C8C6B48 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4908CB9EC8F2A03FF7E3D279 /* LearningLensiOS */,
+				074582235A20D2225FEA7157 /* LearningLensMac */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		558A00034D465F318454EE49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0E51EC219AA1632AD98F943 /* LearningLensApp.swift in Sources */,
+				1CD7B5F2FED19DCF1FBB07E2 /* PatternActivityView.swift in Sources */,
+				2A92D84A4A2E844395F110D7 /* ProfileView.swift in Sources */,
+				324FF26D9257B4DA8946E34A /* RootView.swift in Sources */,
+				B01F3751397ED4F6D0E422BB /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7AB9BFF08322CA730A2F4EA2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B2DB07E1E751ACA578A38CE /* LearningLensApp.swift in Sources */,
+				D712C2AF6E5B7245308A3C39 /* PatternActivityView.swift in Sources */,
+				D5A0B2AC25FF3E48A741587E /* ProfileView.swift in Sources */,
+				EF91C7B30CFC71F5C6B9973B /* RootView.swift in Sources */,
+				AB3FB75181EF863D55B2676F /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		159660BA18D40619DF7D8498 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "apple/Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moegon.LearningLens.mac;
+				PRODUCT_NAME = "Learning Lens";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		28B89F066A02EFE38360F03F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		2F98BD97A501643FED69F593 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moegon.LearningLens;
+				PRODUCT_NAME = "Learning Lens";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		75FADBBCDBBE9670C88D8D38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "apple/Resources/macOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moegon.LearningLens.mac;
+				PRODUCT_NAME = "Learning Lens";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		904D6CDFE530B4A31EF11F25 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.moegon.LearningLens;
+				PRODUCT_NAME = "Learning Lens";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BB81D3DBDB6E08D91A97205E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7D73BEB3DF075E5B191D59B2 /* Build configuration list for PBXProject "LearningLens" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28B89F066A02EFE38360F03F /* Debug */,
+				BB81D3DBDB6E08D91A97205E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		816DF570283568EF67F32CD1 /* Build configuration list for PBXNativeTarget "LearningLensMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				159660BA18D40619DF7D8498 /* Debug */,
+				75FADBBCDBBE9670C88D8D38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BB334BAC6261911278A6653 /* Build configuration list for PBXNativeTarget "LearningLensiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F98BD97A501643FED69F593 /* Debug */,
+				904D6CDFE530B4A31EF11F25 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		00F2FA6906C61260BE8A87C1 /* XCLocalSwiftPackageReference "apple/Packages/LearningLensCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = apple/Packages/LearningLensCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		008DB93C8721E49EFE50EFC4 /* LearningLensCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LearningLensCore;
+		};
+		8E9E827267440F8CB0E5CE0E /* LearningLensCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LearningLensCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7E6EA22F5A971F7E093FE9BE /* Project object */;
+}

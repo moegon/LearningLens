@@ -1,0 +1,32 @@
+[project]
+name = "learning-lens-api"
+version = "0.1.0"
+description = "Privacy-first educator insight API for Learning Lens"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116.0,<1",
+    "openai>=2.37.0,<3",
+    "pydantic>=2.11.0,<3",
+    "uvicorn[standard]>=0.35.0,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0,<1",
+    "pytest>=8.4.0,<10",
+    "pytest-asyncio>=1.0.0,<2",
+    "ruff>=0.12.0,<1",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learning Lens Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f4f8f9;
+      --ink: #14303a;
+      --muted: #45606a;
+      --accent: #1f8a8a;
+      --card: #ffffff;
+    }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(31, 138, 138, 0.18), transparent 40%),
+        linear-gradient(180deg, #eef7f8 0%, var(--bg) 40%, #e8f1f3 100%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+    }
+    p, li { color: var(--muted); }
+    .meta { color: var(--accent); font-weight: 600; margin-bottom: 1.5rem; }
+    section {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 24px 8px;
+      box-shadow: 0 10px 30px rgba(20, 48, 58, 0.06);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Learning Lens Privacy Policy</h1>
+    <p class="meta">Last updated: August 3, 2026</p>
+    <section>
+      <p>
+        Learning Lens is a privacy-first educational observation tool for educators.
+        It does not diagnose learning disabilities, infer emotion, or replace professional judgment.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>
+        The validated MVP keeps the core experience on-device. In the default local mode,
+        Learning Lens records only session interaction data such as pattern choices, correctness,
+        response timing, and error recovery for the current activity session.
+      </p>
+      <p>Learning Lens does not create a child account and does not collect:</p>
+      <ul>
+        <li>child names, emails, phone numbers, or birth dates</li>
+        <li>school identifiers</li>
+        <li>precise location</li>
+        <li>photos, video, audio, face geometry, or biometric templates</li>
+      </ul>
+
+      <h2>Where data stays</h2>
+      <p>
+        Pattern activity data remains in app memory for the current session.
+        Leaving or restarting the activity clears the session record in the MVP.
+      </p>
+
+      <h2>Optional educator summary</h2>
+      <p>
+        If an educator later enables an optional remote summary, the service may receive an
+        anonymous session identifier plus enumerated aggregate observations only.
+        Child identifiers, free-form notes, and media are not sent. The OpenAI provider
+        remains disabled by default; a deterministic local summary is always available.
+      </p>
+
+      <h2>Camera</h2>
+      <p>
+        Camera sensing is outside the validated MVP, disabled by default, and is not included
+        in the current TestFlight binary.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy: <a href="mailto:moegonzo85@gmail.com">moegonzo85@gmail.com</a>
+      </p>
+      <p>
+        Related source of truth in the repository:
+        <a href="https://github.com/moegon/LearningLens/blob/main/docs/governance/privacy.md">privacy.md</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

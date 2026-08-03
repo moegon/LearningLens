@@ -10,6 +10,7 @@
 		1CD7B5F2FED19DCF1FBB07E2 /* PatternActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */; };
 		2A92D84A4A2E844395F110D7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2363407A8E7BA4269E4F677 /* ProfileView.swift */; };
 		324FF26D9257B4DA8946E34A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A47447DF8741CFD2225D48 /* RootView.swift */; };
+		6FAE8E8D6437E67713665390 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88A69808F1663BE51D2EA0B4 /* Assets.xcassets */; };
 		926815C1BBD400B610B307B0 /* LearningLensCore in Frameworks */ = {isa = PBXBuildFile; productRef = 008DB93C8721E49EFE50EFC4 /* LearningLensCore */; };
 		9B2DB07E1E751ACA578A38CE /* LearningLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829474370C61574FD607FB9A /* LearningLensApp.swift */; };
 		AB3FB75181EF863D55B2676F /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6E8102744705176D62483D /* WelcomeView.swift */; };
@@ -26,6 +27,7 @@
 		23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternActivityView.swift; sourceTree = "<group>"; };
 		407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearningLensMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		829474370C61574FD607FB9A /* LearningLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningLensApp.swift; sourceTree = "<group>"; };
+		88A69808F1663BE51D2EA0B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8BCB877C1F52D5A28F845656 /* LearningLensCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LearningLensCore; path = apple/Packages/LearningLensCore; sourceTree = SOURCE_ROOT; };
 		B2363407A8E7BA4269E4F677 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		DF6E8102744705176D62483D /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
@@ -61,6 +63,14 @@
 			);
 			sourceTree = "<group>";
 		};
+		32F2B82079059E85D5243D04 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				88A69808F1663BE51D2EA0B4 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		3D5963145F6EE8735C8C6B48 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -82,6 +92,7 @@
 			isa = PBXGroup;
 			children = (
 				FE754F97B49D98FBD9A8F2A4 /* App */,
+				32F2B82079059E85D5243D04 /* Resources */,
 			);
 			path = apple;
 			sourceTree = "<group>";
@@ -125,6 +136,7 @@
 			buildConfigurationList = 8BB334BAC6261911278A6653 /* Build configuration list for PBXNativeTarget "LearningLensiOS" */;
 			buildPhases = (
 				558A00034D465F318454EE49 /* Sources */,
+				BAF0AC3080BFF2B7E5963C35 /* Resources */,
 				F9EFD888E7903CA5C2F4ADB6 /* Frameworks */,
 			);
 			buildRules = (
@@ -180,6 +192,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BAF0AC3080BFF2B7E5963C35 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FAE8E8D6437E67713665390 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		558A00034D465F318454EE49 /* Sources */ = {
@@ -301,6 +324,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -338,6 +362,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -47,3 +47,13 @@
 - 8.1 Complete the ADR-0002 approval checklist.
 - 8.2 If approved, build a separate front-RGB research target with no network entitlement.
 - 8.3 Validate fairness and stopping rules before any product integration.
+
+## Epic 9: Multi-activity motor/cognitive slice
+
+- 9.1 Document hard refusals (projective/psychiatric tools) and approved observational domains.
+- 9.2 Expand Pattern Pathfinder trial count with deterministic seeding.
+- 9.3 Implement Path Trace models, scoring, and SwiftUI activity.
+- 9.4 Implement Dot Tap models, scoring, and SwiftUI activity (no punishing timeouts).
+- 9.5 Merge per-activity observations and build ≤3 next-activity adaptations.
+- 9.6 Align backend DomainName literals and local next-step suggestions.
+- 9.7 Unit- and contract-test scoring, evidence gates, and observational language.

@@ -13,5 +13,6 @@ xcuserdata/
 backend/.venv/
 work/
 outputs/
+build/
 docs/bmad/implementation-artifacts/*.local.md
 build/

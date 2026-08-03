@@ -2,9 +2,9 @@
 
 ```mermaid
 flowchart LR
-    A["SwiftUI activity"] --> B["LearningLensCore events"]
-    B --> C["Local profile builder"]
-    C --> D["Educator observation"]
+    A["SwiftUI multi-activity session"] --> B["LearningLensCore events"]
+    B --> C["Per-activity builders + merger"]
+    C --> D["Educator observations + adaptations"]
     D -. "optional aggregate only" .-> E["FastAPI validation"]
     E --> F["Deterministic summary"]
     E -. "provider enabled" .-> G["OpenAI Responses API"]
@@ -12,7 +12,7 @@ flowchart LR
 
 ## Apple workspace
 
-`LearningLens.xcworkspace` contains an XcodeGen-produced project with separate native iOS and macOS applications. Both use the local `LearningLensCore` Swift package. The package owns activity generation, scoring, profile language, and privacy policy constants; SwiftUI owns presentation and ephemeral view state.
+`LearningLens.xcworkspace` contains an XcodeGen-produced project with separate native iOS and macOS applications. Both use the local `LearningLensCore` Swift package. The package owns activity generation (Pattern Pathfinder, Path Trace, Dot Tap), scoring, profile language, next-activity adaptations, and privacy policy constants; SwiftUI owns presentation and ephemeral view state.
 
 ## Backend
 

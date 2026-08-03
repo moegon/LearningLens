@@ -11,7 +11,7 @@ def test_openapi_contract_has_no_raw_media_or_direct_identifier_properties() -> 
         Settings(
             openai_enabled=False,
             openai_api_key=None,
-            openai_model="gpt-5.6-sol",
+            openai_model="gpt-4.1-mini",
             allowed_origins=(),
         )
     )

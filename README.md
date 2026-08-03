@@ -6,7 +6,20 @@ Privacy-first, game-based learning observation for educators. A short in-class s
 
 **Public repo:** https://github.com/moegon/LearningLens
 
-**Try it on TestFlight:** https://testflight.apple.com/join/e3Q3mtsz
+## Try the iOS beta (TestFlight)
+
+**Public invite:** [Join Learning Lens on TestFlight](https://testflight.apple.com/join/e3Q3mtsz)
+
+If a desktop browser on GitHub shows *“This beta isn’t accepting any new testers right now,”* that usually means Apple’s **external Beta App Review** has not finished yet—not that the invite URL is wrong. Use the steps below once a build is approved for external testing.
+
+1. On an **iPhone or iPad**, install [TestFlight](https://apps.apple.com/app/testflight/id899247664) from the App Store.
+2. Open the invite **on that device** (Safari or Notes)—do not rely on a Mac desktop preview of the GitHub README:
+   - Web: https://testflight.apple.com/join/e3Q3mtsz
+   - Or paste into Safari: `itms-beta://testflight.apple.com/join/e3Q3mtsz`
+3. Tap **Accept**, then **Install** for Learning Lens.
+4. If the page still says it is not accepting testers, wait for Beta App Review (often within a day) and try again—internal team builds may already work in App Store Connect meanwhile.
+
+Privacy policy for the beta: https://moegon.github.io/LearningLens/privacy/
 
 ---
 
@@ -49,12 +62,15 @@ Learning Lens is a native Swift 6 / SwiftUI app (iOS + macOS) plus an optional F
 
 | Channel | Link |
 | --- | --- |
-| **TestFlight (public invite)** | https://testflight.apple.com/join/e3Q3mtsz |
+| **TestFlight public invite** | [https://testflight.apple.com/join/e3Q3mtsz](https://testflight.apple.com/join/e3Q3mtsz) |
+| TestFlight deep link (device) | `itms-beta://testflight.apple.com/join/e3Q3mtsz` |
 | Privacy policy | https://moegon.github.io/LearningLens/privacy/ |
 | Source & docs | https://github.com/moegon/LearningLens |
 | Local run | [How to run](#how-to-run-the-project) — scheme `LearningLensiOS` or `LearningLensMac` |
 
-Install TestFlight from the App Store, open the invite link, and join **Learning Lens**. External installs become available once Apple finishes Beta App Review; internal testers can install as soon as the build is processed.
+**Join correctly:** Install TestFlight → open the invite on an iPhone/iPad → Accept → Install. Opening the README link only on a Mac often fails or shows “not accepting testers” until external Beta App Review completes. See [docs/codex/demo.md](docs/codex/demo.md).
+
+After the scored session, educator observation cards can launch **unscored student practice games** matched to areas that may need work (practice results never update the cards).
 
 ---
 
@@ -83,7 +99,8 @@ flowchart TD
 3. **Path Trace** — learner traces three seeded guide paths with finger or pointer.
 4. **Dot Tap** — learner taps successive on-screen targets across three rounds (no countdown penalty).
 5. **Educator view** — observation cards (domain, summary, evidence, caveat) plus ≤3 next-activity adaptations.
-6. **Discard** — clears in-memory session data immediately. MVP does not keep longitudinal student records.
+6. **Student practice (optional)** — play short unscored games from observation cards or the practice list; results stay off the profile.
+7. **Discard** — clears in-memory session data immediately. MVP does not keep longitudinal student records.
 
 Intended setting: classrooms, learning-support sessions, and accessibility reviews where transparent task evidence matters more than a label. Target duration is roughly 10–15 minutes.
 
@@ -253,7 +270,7 @@ See [privacy](docs/governance/privacy.md), [child safety](docs/governance/child-
 | Codex used throughout development | Yes — BMAD + implementation |
 | OpenAI API where it adds value | Yes — optional Responses API educator summary |
 | Public GitHub repository | https://github.com/moegon/LearningLens |
-| Demo link or video | https://testflight.apple.com/join/e3Q3mtsz |
+| Demo link or video | [TestFlight join](https://testflight.apple.com/join/e3Q3mtsz) — open on device; needs Beta App Review |
 | README sections (what / who / how used / Codex / run) | This file |
 | No API keys or `.env` committed | `.env` gitignored; only `.env.example` shipped |
 

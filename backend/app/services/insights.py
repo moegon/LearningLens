@@ -12,8 +12,8 @@ from app.schemas import (
 )
 
 SAFETY_NOTICE = (
-    "This describes one short activity. It is not a diagnosis or a measure of ability, "
-    "and an educator must interpret it in context."
+    "This describes short activities in one session. It is not a diagnosis or a measure "
+    "of ability, and an educator must interpret it in context."
 )
 
 SYSTEM_PROMPT = """You write short educator-facing summaries from aggregate task observations.
@@ -50,6 +50,14 @@ class LocalInsightProvider:
         if "Sequencing" in domains:
             next_steps.append(
                 "Offer one step at a time, then invite the learner to restate the order."
+            )
+        if "Path following" in domains:
+            next_steps.append(
+                "Offer an unscored path-practice round with a wider guide line before scored tracing."
+            )
+        if "Tap-target timing" in domains:
+            next_steps.append(
+                "Slow the presentation pace and enlarge tap targets; compare hits without timing pressure."
             )
         if not next_steps:
             next_steps.append(

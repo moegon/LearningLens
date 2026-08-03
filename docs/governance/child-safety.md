@@ -13,6 +13,8 @@ Learning Lens is an educator-support prototype, not a medical device, diagnostic
 
 - disability, disorder, medical, psychological, or personality labels;
 - emotion recognition or claims about internal mental state;
+- projective or ink-blot style “reaction” interpretation;
+- psychiatric criteria or automated diagnostic learning plans;
 - grading, placement, discipline, eligibility, or access decisions;
 - comparisons intended to rank children;
 - identity or protected-trait inference;

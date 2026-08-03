@@ -28,7 +28,7 @@ class Settings:
         return cls(
             openai_enabled=_parse_bool(os.getenv("OPENAI_ENABLED")),
             openai_api_key=api_key,
-            openai_model=os.getenv("OPENAI_MODEL", "gpt-5.6-sol").strip() or "gpt-5.6-sol",
+            openai_model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini").strip() or "gpt-4.1-mini",
             allowed_origins=origins,
         )
 

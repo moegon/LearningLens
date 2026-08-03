@@ -16,7 +16,7 @@ def settings() -> Settings:
     return Settings(
         openai_enabled=False,
         openai_api_key=None,
-        openai_model="gpt-5.6-sol",
+        openai_model="gpt-4.1-mini",
         allowed_origins=("http://localhost:3000",),
     )
 
@@ -110,3 +110,38 @@ def test_remote_failure_falls_back_without_exposing_error() -> None:
 def test_request_model_uses_anonymous_uuid() -> None:
     parsed = EducatorInsightRequest.model_validate(payload())
     assert parsed.anonymous_session_id == UUID(SESSION_ID)
+
+
+def test_path_and_tap_domains_are_accepted() -> None:
+    body = payload()
+    observations = body["observations"]
+    assert isinstance(observations, list)
+    observations.extend(
+        [
+            {
+                "domain": "Path following",
+                "normalized_task_score": 0.6,
+                "evidence_count": 3,
+                "summary": "Covered parts of the paths with some deviation from the guide line.",
+                "evidence": "Average path coverage 55% across 3 trials.",
+                "caveat": "Device size and motor access can affect this result.",
+            },
+            {
+                "domain": "Tap-target timing",
+                "normalized_task_score": 0.7,
+                "evidence_count": 3,
+                "summary": "Contacted some tap targets and missed others during this activity.",
+                "evidence": "Hit 70% of targets across 3 rounds; median response band 0.8–1.6s.",
+                "caveat": "Timing on this task is not a measure of ability.",
+            },
+        ]
+    )
+
+    with TestClient(create_app(settings())) as client:
+        response = client.post("/v1/educator-insights", json=body)
+
+    assert response.status_code == 200
+    steps = response.json()["next_steps"]
+    assert any("path-practice" in step.lower() or "guide line" in step.lower() for step in steps)
+    assert any("tap targets" in step.lower() for step in steps) or len(steps) == 3
+

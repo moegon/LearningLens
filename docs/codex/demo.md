@@ -11,10 +11,11 @@ BUILD FOR GOOD asks for a **demo link or video** in the submission thread, in ad
 | Bundle ID (iOS) | `com.moegon.LearningLens` |
 | App Store Connect app | Learning Lens (`6797631334`) |
 | Marketing version | `1.0` |
-| Latest uploaded build | see App Store Connect → TestFlight (bump `CURRENT_PROJECT_VERSION` in `project.yml` before each upload) |
+| Latest uploaded build | `3` (VALID, internal testing; assigned to Open Testers). Build `2` is in external Beta App Review. |
 | Public TestFlight URL | https://testflight.apple.com/join/e3Q3mtsz |
 | Device deep link | `itms-beta://testflight.apple.com/join/e3Q3mtsz` |
 | Beta group | Open Testers (`publicLinkEnabled=true`, limit 10 000) |
+| External join status | Blocked until Apple approves Beta App Review — page may show “not accepting new testers” until then |
 
 ### Why the GitHub link may look broken
 

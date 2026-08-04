@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct WelcomeView: View {
-    let onBegin: () -> Void
+    let onContinue: () -> Void
 
     var body: some View {
         ScrollView {
@@ -10,7 +10,7 @@ struct WelcomeView: View {
                     Text("Learning Lens")
                         .font(.largeTitle.bold())
                     Text(
-                        "A short, private session with three activities that helps an educator describe how a learner approached pattern, path-following, and tap tasks."
+                        "A short, private Metal 3D session that helps an educator describe how a learner approached memory, path, timing, rule-shift, and rhythm tasks."
                     )
                     .font(.title3)
                     .foregroundStyle(.secondary)
@@ -26,25 +26,23 @@ struct WelcomeView: View {
                     systemImage: "person.fill.checkmark"
                 )
                 Label(
-                    "Pattern Pathfinder, Path Trace, then Dot Tap",
-                    systemImage: "list.number"
+                    "Full session plays all five games, or pick one from the menu",
+                    systemImage: "cube.transparent"
                 )
 
                 Text(
-                    "An educator should stay nearby, explain that this is not a test of worth, and stop whenever the learner wants. The session can be discarded at any time."
+                    "An educator should stay nearby, explain that this is not a test of worth, and stop whenever the learner wants. The session can be discarded at any time. Beat Bridges plays short local tones as timing cues — nothing is recorded."
                 )
                 .padding()
                 .background(.blue.opacity(0.1), in: RoundedRectangle(cornerRadius: 16))
 
-                Button(action: onBegin) {
-                    Text("Begin offline session")
+                Button(action: onContinue) {
+                    Text("Continue to menu")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                .accessibilityHint(
-                    "Starts the three activity sequence without saving personal information"
-                )
+                .accessibilityHint("Opens the game menu")
             }
             .frame(maxWidth: 620, alignment: .leading)
             .padding(32)

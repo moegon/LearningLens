@@ -4,10 +4,12 @@
 
 ### MVP domains
 
-1. Visual working memory (Pattern Pathfinder).
-2. Sequencing and instruction processing (Pattern Pathfinder).
-3. Path following (Path Trace activity).
-4. Tap-target timing (Dot Tap activity).
+1. Visual working memory (Prism Memory / Pattern Pathfinder lineage).
+2. Sequencing and instruction processing (Prism Memory).
+3. Path following (Ribbon Run).
+4. Tap-target timing (Orbit Tap).
+5. Rule shifting (Rule Shift Sort — DCCS-inspired, non-clinical).
+6. Rhythm sequencing (Beat Bridges).
 
 Attention and task regulation, and visual-versus-verbal problem-solving, remain future observational research domains—not psychiatric constructs.
 
@@ -15,13 +17,15 @@ Leadership behaviours may be researched later as observable collaboration behavi
 
 ### Validated multi-activity slice
 
-One educator-started session runs three short offline activities:
+One educator-started session plays a **3-of-5 Metal 3D pack** (~10–15 minutes):
 
-1. **Pattern Pathfinder** — increasingly long symbol sequences (about six to eight trials); positional accuracy and exact-match sequencing observations.
-2. **Path Trace** — follow a simple on-screen path; completion and path-deviation observations (never “fine-motor disorder”).
-3. **Dot Tap** — tap targets as they appear; hit rate and response-time bands on this task, with motor-access caveats.
+1. **Prism Memory** — 3D prism sequence recall (working memory + sequencing).
+2. **Ribbon Run** — trace a glowing 3D ribbon (path following; never “fine-motor disorder”).
+3. **Orbit Tap** — tap 3D orbs (hit rate + latency bands; motor-access caveats).
+4. **Rule Shift Sort** — announced color→shape sort switch (rule shifting only).
+5. **Beat Bridges** — tap stones near due beats (rhythm sequencing).
 
-The session produces transparent observation cards plus up to three low-risk **next-activity adaptations**. No data persists after discard.
+`SessionPackBuilder` shuffles all five Metal games per session. Observation cards unlock unscored Metal practice. No data persists after discard.
 
 ### Explicit refusals
 

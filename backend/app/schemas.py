@@ -13,6 +13,8 @@ DomainName = Literal[
     "Visual versus verbal problem-solving",
     "Path following",
     "Tap-target timing",
+    "Rule shifting",
+    "Rhythm sequencing",
 ]
 
 _DIAGNOSTIC_CLAIM = re.compile(

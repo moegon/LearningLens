@@ -2,9 +2,10 @@
 
 ```mermaid
 flowchart LR
-    A["SwiftUI multi-activity session"] --> B["LearningLensCore events"]
+    A["SwiftUI session shell"] --> M["LearningLensMetal MTKView"]
+    M --> B["LearningLensCore events + scoring"]
     B --> C["Per-activity builders + merger"]
-    C --> D["Educator observations + adaptations"]
+    C --> D["Educator observations + practice recipes"]
     D -. "optional aggregate only" .-> E["FastAPI validation"]
     E --> F["Deterministic summary"]
     E -. "provider enabled" .-> G["OpenAI Responses API"]
@@ -12,7 +13,12 @@ flowchart LR
 
 ## Apple workspace
 
-`LearningLens.xcworkspace` contains an XcodeGen-produced project with separate native iOS and macOS applications. Both use the local `LearningLensCore` Swift package. The package owns activity generation (Pattern Pathfinder, Path Trace, Dot Tap), scoring, profile language, next-activity adaptations, and privacy policy constants; SwiftUI owns presentation and ephemeral view state.
+`LearningLens.xcworkspace` contains an XcodeGen-produced project with separate native iOS and macOS applications. Local packages:
+
+- **LearningLensCore** — generators, scoring, profile language, adaptations, practice recipes, privacy policy constants.
+- **LearningLensMetal** — Metal renderer, raycasting, and the five 3D game scenes (Prism, Ribbon, Orbit, Rule Shift, Beat Bridges).
+
+SwiftUI owns HUD chrome and ephemeral navigation; Metal owns real-time 3D presentation.
 
 ## Backend
 

@@ -30,6 +30,8 @@
 | 2026-08-03 | Registered iOS bundle `com.moegon.LearningLens` in ASC (`D5W7QA884N`); app created (`6797631334`) | `docs/codex/demo.md`, `docs/codex/task-board.md` |
 | 2026-08-03 | Default OpenAI model corrected to `gpt-4.1-mini` for Responses API | `.env.example`, `backend/app/config.py`, backend tests |
 | 2026-08-03 | Epic 9 multi-activity expansion: Path Trace + Dot Tap + refusals for projective/psychiatric tools; next-activity adaptations only | PRD, product brief, epics, Core package, SwiftUI, backend, README, this file |
+| 2026-08-04 | On-device educator summary polish: Metal task names, session headline, evidence/caveat labels, practice CTAs; FR9 LLM overlay deferred | `LearningProfile.swift`, `ProfileView.swift`, Core tests, `docs/research/learning-metrics-tools.md` |
+| 2026-08-04 | Commit Metal 3D pack + educator summary to GitHub; TestFlight build `7` | `LearningLensMetal`, App shell, Core models, `project.yml` |
 
 ## Challenge alignment (BUILD FOR GOOD)
 

@@ -11,7 +11,7 @@ BUILD FOR GOOD asks for a **demo link or video** in the submission thread, in ad
 | Bundle ID (iOS) | `com.moegon.LearningLens` |
 | App Store Connect app | Learning Lens (`6797631334`) |
 | Marketing version | `1.0` |
-| Latest uploaded build | `3` (VALID, internal testing; assigned to Open Testers). Build `2` is in external Beta App Review. |
+| Latest uploaded build | `7` target in `project.yml` (Metal pack + on-device educator summary polish). Prior: `6` VALID internal; `2` `IN_BETA_TESTING` externally. |
 | Public TestFlight URL | https://testflight.apple.com/join/e3Q3mtsz |
 | Device deep link | `itms-beta://testflight.apple.com/join/e3Q3mtsz` |
 | Beta group | Open Testers (`publicLinkEnabled=true`, limit 10 000) |

@@ -7,6 +7,7 @@ xcodegen:
 
 swift-test:
 	swift test --package-path apple/Packages/LearningLensCore
+	swift test --package-path apple/Packages/LearningLensMetal
 
 backend-sync:
 	cd backend && uv sync --all-groups

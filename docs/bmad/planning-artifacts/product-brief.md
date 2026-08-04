@@ -6,7 +6,7 @@ Educators often see that a learner is struggling but lack time and structured ev
 
 ## Product
 
-Learning Lens is a roughly 10–15 minute, game-based session that measures task interactions on-device and turns them into educator-readable observations plus low-risk next-activity adaptations. The validated slice includes Pattern Pathfinder, Path Trace, and Dot Tap.
+Learning Lens is a Metal 3D game-based session that measures task interactions on-device and turns them into educator-readable observations plus low-risk next-activity adaptations. Each session plays all five games in shuffled order (Prism Memory, Ribbon Run, Orbit Tap, Rule Shift Sort, Beat Bridges); unscored practice rounds are available from observation cards.
 
 ## Users
 

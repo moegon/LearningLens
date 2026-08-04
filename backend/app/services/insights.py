@@ -59,6 +59,14 @@ class LocalInsightProvider:
             next_steps.append(
                 "Slow the presentation pace and enlarge tap targets; compare hits without timing pressure."
             )
+        if "Rule shifting" in domains:
+            next_steps.append(
+                "Announce the next sorting rule aloud and offer an unscored practice switch before scored rounds."
+            )
+        if "Rhythm sequencing" in domains:
+            next_steps.append(
+                "Slow the beat interval and widen the on-beat window for an unscored rhythm practice."
+            )
         if not next_steps:
             next_steps.append(
                 "Repeat a comparable activity in a different setting and compare "

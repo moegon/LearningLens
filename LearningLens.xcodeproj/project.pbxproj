@@ -12,9 +12,14 @@
 		1DE549C592F79CEBD89CD476 /* PathTraceActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C38B460ADFF7F3C32775F6 /* PathTraceActivityView.swift */; };
 		2A92D84A4A2E844395F110D7 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2363407A8E7BA4269E4F677 /* ProfileView.swift */; };
 		324FF26D9257B4DA8946E34A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A47447DF8741CFD2225D48 /* RootView.swift */; };
+		326520C2387D9FF9A684C59C /* LearningLensMetal in Frameworks */ = {isa = PBXBuildFile; productRef = FB3C6FDDDDC1FEBEDFC02B0F /* LearningLensMetal */; };
+		370FF237DA92B93FE37749CB /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0312E18A3237CE4D4E15EB40 /* MainMenuView.swift */; };
 		3D2E580FA8D816D2C655D372 /* DotTapActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015857582FA0506991ABA211 /* DotTapActivityView.swift */; };
+		52972A5657D79690580A27DE /* LearningLensMetal in Frameworks */ = {isa = PBXBuildFile; productRef = 160AE0B0B30C3F4B8FA58067 /* LearningLensMetal */; };
 		6FAE8E8D6437E67713665390 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 88A69808F1663BE51D2EA0B4 /* Assets.xcassets */; };
+		7BBCDAD9F59F8405F9308E1F /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0312E18A3237CE4D4E15EB40 /* MainMenuView.swift */; };
 		926815C1BBD400B610B307B0 /* LearningLensCore in Frameworks */ = {isa = PBXBuildFile; productRef = 008DB93C8721E49EFE50EFC4 /* LearningLensCore */; };
+		99E02C58AD282D14350D6277 /* MetalGameHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF7236DC8AB1E5A9862583C /* MetalGameHostView.swift */; };
 		9B2DB07E1E751ACA578A38CE /* LearningLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829474370C61574FD607FB9A /* LearningLensApp.swift */; };
 		9B481ADD77C1D30894FF2025 /* PathTraceActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C38B460ADFF7F3C32775F6 /* PathTraceActivityView.swift */; };
 		AB3FB75181EF863D55B2676F /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6E8102744705176D62483D /* WelcomeView.swift */; };
@@ -23,14 +28,18 @@
 		D5A0B2AC25FF3E48A741587E /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2363407A8E7BA4269E4F677 /* ProfileView.swift */; };
 		D712C2AF6E5B7245308A3C39 /* PatternActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */; };
 		E0E51EC219AA1632AD98F943 /* LearningLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829474370C61574FD607FB9A /* LearningLensApp.swift */; };
+		EBF84035D60887B14DAD9ED3 /* MetalGameHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF7236DC8AB1E5A9862583C /* MetalGameHostView.swift */; };
 		EF91C7B30CFC71F5C6B9973B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A47447DF8741CFD2225D48 /* RootView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		015857582FA0506991ABA211 /* DotTapActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DotTapActivityView.swift; sourceTree = "<group>"; };
+		0312E18A3237CE4D4E15EB40 /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
 		0588B8AEFE752ABCA6A0D451 /* LearningLensiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LearningLensiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatternActivityView.swift; sourceTree = "<group>"; };
+		2AF7236DC8AB1E5A9862583C /* MetalGameHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalGameHostView.swift; sourceTree = "<group>"; };
 		407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LearningLensMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B7B91595CAEBD3E7D6372CB /* LearningLensMetal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LearningLensMetal; path = apple/Packages/LearningLensMetal; sourceTree = SOURCE_ROOT; };
 		829474370C61574FD607FB9A /* LearningLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningLensApp.swift; sourceTree = "<group>"; };
 		88A69808F1663BE51D2EA0B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8BCB877C1F52D5A28F845656 /* LearningLensCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LearningLensCore; path = apple/Packages/LearningLensCore; sourceTree = SOURCE_ROOT; };
@@ -46,6 +55,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				926815C1BBD400B610B307B0 /* LearningLensCore in Frameworks */,
+				326520C2387D9FF9A684C59C /* LearningLensMetal in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -54,6 +64,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B5F788919845EF5D5DDA2527 /* LearningLensCore in Frameworks */,
+				52972A5657D79690580A27DE /* LearningLensMetal in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				8BCB877C1F52D5A28F845656 /* LearningLensCore */,
+				5B7B91595CAEBD3E7D6372CB /* LearningLensMetal */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -108,6 +120,8 @@
 			children = (
 				015857582FA0506991ABA211 /* DotTapActivityView.swift */,
 				829474370C61574FD607FB9A /* LearningLensApp.swift */,
+				0312E18A3237CE4D4E15EB40 /* MainMenuView.swift */,
+				2AF7236DC8AB1E5A9862583C /* MetalGameHostView.swift */,
 				B7C38B460ADFF7F3C32775F6 /* PathTraceActivityView.swift */,
 				23AB60DEABDE9B8F8192D8BF /* PatternActivityView.swift */,
 				B2363407A8E7BA4269E4F677 /* ProfileView.swift */,
@@ -134,6 +148,7 @@
 			name = LearningLensMac;
 			packageProductDependencies = (
 				008DB93C8721E49EFE50EFC4 /* LearningLensCore */,
+				FB3C6FDDDDC1FEBEDFC02B0F /* LearningLensMetal */,
 			);
 			productName = LearningLensMac;
 			productReference = 407D0E95B8AD6C03E4AE7874 /* LearningLensMac.app */;
@@ -154,6 +169,7 @@
 			name = LearningLensiOS;
 			packageProductDependencies = (
 				8E9E827267440F8CB0E5CE0E /* LearningLensCore */,
+				160AE0B0B30C3F4B8FA58067 /* LearningLensMetal */,
 			);
 			productName = LearningLensiOS;
 			productReference = 0588B8AEFE752ABCA6A0D451 /* LearningLensiOS.app */;
@@ -189,6 +205,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				00F2FA6906C61260BE8A87C1 /* XCLocalSwiftPackageReference "apple/Packages/LearningLensCore" */,
+				8E741E990F705A5B983CFEFA /* XCLocalSwiftPackageReference "apple/Packages/LearningLensMetal" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3D5963145F6EE8735C8C6B48 /* Products */;
@@ -219,6 +236,8 @@
 			files = (
 				3D2E580FA8D816D2C655D372 /* DotTapActivityView.swift in Sources */,
 				E0E51EC219AA1632AD98F943 /* LearningLensApp.swift in Sources */,
+				7BBCDAD9F59F8405F9308E1F /* MainMenuView.swift in Sources */,
+				99E02C58AD282D14350D6277 /* MetalGameHostView.swift in Sources */,
 				9B481ADD77C1D30894FF2025 /* PathTraceActivityView.swift in Sources */,
 				1CD7B5F2FED19DCF1FBB07E2 /* PatternActivityView.swift in Sources */,
 				2A92D84A4A2E844395F110D7 /* ProfileView.swift in Sources */,
@@ -233,6 +252,8 @@
 			files = (
 				091BF00D8C6810F6CCA37A45 /* DotTapActivityView.swift in Sources */,
 				9B2DB07E1E751ACA578A38CE /* LearningLensApp.swift in Sources */,
+				370FF237DA92B93FE37749CB /* MainMenuView.swift in Sources */,
+				EBF84035D60887B14DAD9ED3 /* MetalGameHostView.swift in Sources */,
 				1DE549C592F79CEBD89CD476 /* PathTraceActivityView.swift in Sources */,
 				D712C2AF6E5B7245308A3C39 /* PatternActivityView.swift in Sources */,
 				D5A0B2AC25FF3E48A741587E /* ProfileView.swift in Sources */,
@@ -249,7 +270,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = "apple/Resources/macOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -334,7 +355,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -354,7 +375,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = "apple/Resources/macOS-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -372,7 +393,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = "apple/Resources/iOS-Info.plist";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -484,6 +505,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = apple/Packages/LearningLensCore;
 		};
+		8E741E990F705A5B983CFEFA /* XCLocalSwiftPackageReference "apple/Packages/LearningLensMetal" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = apple/Packages/LearningLensMetal;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -491,9 +516,17 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = LearningLensCore;
 		};
+		160AE0B0B30C3F4B8FA58067 /* LearningLensMetal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LearningLensMetal;
+		};
 		8E9E827267440F8CB0E5CE0E /* LearningLensCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = LearningLensCore;
+		};
+		FB3C6FDDDDC1FEBEDFC02B0F /* LearningLensMetal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LearningLensMetal;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

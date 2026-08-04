@@ -1,240 +1,139 @@
 # Learning Lens
 
-Privacy-first, game-based learning observation for educators. A short in-class session runs three offline activities and produces transparent, non-diagnostic observation cards—without diagnosing a child, uploading media, or requiring a network.
+Privacy-first learning observation for educators — driven by a **full Metal 3D game engine**, not 2D SwiftUI toys.
 
-> Learning Lens does **not** diagnose learning disabilities, screen for disorders, infer emotion, or replace a qualified professional. Outputs are bounded task observations and low-risk next-activity adaptations that require educator judgment.
+Every scored activity (and every practice round) runs through Apple Metal: an `MTKView`, custom shaders, depth-buffered meshes, and 3D raycast touch. SwiftUI only owns the HUD chrome around the canvas. Task evidence stays on-device; outputs are bounded observation cards — never diagnoses.
+
+> Learning Lens does **not** diagnose learning disabilities, screen for disorders, infer emotion, or replace a qualified professional. Educators interpret evidence; software describes task behavior.
 
 **Public repo:** https://github.com/moegon/LearningLens
+
+---
+
+## Why Metal
+
+Classroom sessions need clear motion, spatial targets, and reliable hit-testing — the same frame loop that drives the visuals also drives the timing evidence used for observations.
+
+| Layer | Owns |
+| --- | --- |
+| **Metal** (`LearningLensMetal`) | Real-time 3D presentation, meshes, lighting, camera, touch rays |
+| **Core** (`LearningLensCore`) | Generators, scoring, observation language, practice recipes |
+| **SwiftUI shell** | Menu, progress label, observation cards, session navigation |
+
+```mermaid
+flowchart LR
+  UI["SwiftUI session shell"] --> MTK["MTKView + MetalRenderer"]
+  MTK --> Scene["MetalGameScene"]
+  Scene --> Events["GameEvent stream"]
+  Events --> Core["LearningLensCore scoring"]
+  Core --> Cards["Educator observation cards"]
+  Cards --> Practice["Unscored Metal practice"]
+```
+
+There is no SceneKit / SpriteKit / UIKit drawing path for games. Play always goes through `MetalGameCanvas` → `MetalRenderer` → a concrete `MetalGameScene`.
+
+---
+
+## Metal engine (how play works)
+
+Package: [`apple/Packages/LearningLensMetal`](apple/Packages/LearningLensMetal)
+
+| Piece | Role |
+| --- | --- |
+| `MetalRenderer` | `MTKViewDelegate` draw loop, depth stencil, perspective camera, lit fragment shader (runtime-compiled MSL) |
+| Mesh bank | Shared GPU buffers for **box**, **sphere**, and **capsule** primitives |
+| `RenderObject` | Per-frame instance: mesh, transform, color, highlight / emissive pulse |
+| `TouchRay` + raycaster | Screen tap → world ray → closest sphere-bound intersection |
+| `MetalGameScene` | Protocol: `update`, touch handlers, `objects`, camera, `drainEvents()` |
+| `MetalGameCanvas` | SwiftUI `UIViewRepresentable` / `NSViewRepresentable` bridge to `MTKView` |
+| `BeatCuePlayer` | On-device audio cues for Beat Bridges (no cloud) |
+
+Each frame:
+
+1. Scene `update(deltaTime:)` advances trial state.
+2. Renderer builds MVP uniforms and draws up to 64 objects with simple directional + rim lighting.
+3. Touches become `TouchRay`s; scenes emit typed `GameEvent`s (`targetHit`, `pathSampled`, `beatHit`, …).
+4. Host views map finished scenes into Core result models; Core builds observational cards.
+
+Practice rounds use the same Metal pipeline with `PracticeRecipe` difficulty knobs — results never rewrite the observation profile.
+
+---
+
+## Five Metal games
+
+`SessionPackBuilder` shuffles **all five** titles for a full offline session. Educators can also launch any single game from the main menu.
+
+| Game | Metal mechanic | Observation domain(s) |
+| --- | --- | --- |
+| **Prism Memory** | Glowing prisms light in sequence; learner taps recall order | Visual working memory, sequencing |
+| **Ribbon Run** | Trace a glowing 3D ribbon on the ground plane | Path following |
+| **Orbit Tap** | Tap spawned 3D orbs as they appear | Tap-target timing (hit rate + latency bands) |
+| **Rule Shift Sort** | Sort tokens by color, then an announced switch to shape | Rule shifting (task behavior only) |
+| **Beat Bridges** | Tap stepping stones near slow due beats | Rhythm sequencing |
+
+Screenshots (current shell; Metal canvas is the play surface):
+
+| Welcome | Pattern lineage | Observations |
+| :---: | :---: | :---: |
+| ![Welcome](docs/readme/01-welcome.png) | ![Activity](docs/readme/02-pattern-pathfinder.png) | ![Observations](docs/readme/03-observations.png) |
+
+---
 
 ## Try the iOS beta (TestFlight)
 
 **Public invite:** [Join Learning Lens on TestFlight](https://testflight.apple.com/join/e3Q3mtsz)
 
-If a desktop browser on GitHub shows *“This beta isn’t accepting any new testers right now,”* that usually means Apple’s **external Beta App Review** has not finished yet—not that the invite URL is wrong. Use the steps below once a build is approved for external testing.
+1. On an **iPhone or iPad**, install [TestFlight](https://apps.apple.com/app/testflight/id899247664).
+2. Open the invite **on that device**: https://testflight.apple.com/join/e3Q3mtsz  
+   (or `itms-beta://testflight.apple.com/join/e3Q3mtsz`)
+3. Tap **Accept**, then **Install**.
 
-1. On an **iPhone or iPad**, install [TestFlight](https://apps.apple.com/app/testflight/id899247664) from the App Store.
-2. Open the invite **on that device** (Safari or Notes)—do not rely on a Mac desktop preview of the GitHub README:
-   - Web: https://testflight.apple.com/join/e3Q3mtsz
-   - Or paste into Safari: `itms-beta://testflight.apple.com/join/e3Q3mtsz`
-3. Tap **Accept**, then **Install** for Learning Lens.
-4. If the page still says it is not accepting testers, wait for Beta App Review (often within a day) and try again—internal team builds may already work in App Store Connect meanwhile.
-
-Privacy policy for the beta: https://moegon.github.io/LearningLens/privacy/
-
----
-
-## Screenshots
-
-| Welcome | Pattern Pathfinder | Path Trace |
-| :---: | :---: | :---: |
-| ![Welcome](docs/readme/01-welcome.png) | ![Pattern Pathfinder](docs/readme/02-pattern-pathfinder.png) | ![Path Trace](docs/readme/04-path-trace.png) |
-
-| Dot Tap | Educator observations |
-| :---: | :---: |
-| ![Dot Tap](docs/readme/05-dot-tap.png) | ![Observations](docs/readme/03-observations.png) |
-
----
-
-## What you built
-
-Learning Lens is a native Swift 6 / SwiftUI app (iOS + macOS) plus an optional FastAPI educator-insight service.
-
-- **Three on-device activities:** Pattern Pathfinder → Path Trace → Dot Tap in one educator-started session.
-- **Four observation domains:** visual working memory, sequencing, path following, and tap-target timing.
-- **Local scoring:** Deterministic, evidence-linked observation cards with caveats; works fully offline.
-- **Next-activity adaptations:** Up to three low-risk classroom tweaks derived from present domains only.
-- **Optional OpenAI summary:** When explicitly enabled, aggregate de-identified observations go to the OpenAI Responses API. Child names, images, audio, and free-form notes are never sent.
-- **Safety defaults:** Camera is out of MVP scope, disabled by default, and absent from the binary.
-
----
-
-## Who it helps
-
-| Audience | How |
-| --- | --- |
-| Classroom educators & learning-support staff | Clear language for what they just observed, plus low-risk next-activity adaptations |
-| Learners (children / students) | A short game-like session with no student accounts and no lasting child profile |
-| Schools / guardians / privacy leads | On-device measurement, no raw media upload, explicit non-diagnostic framing |
-
----
-
-## Demo
-
-| Channel | Link |
-| --- | --- |
-| **TestFlight public invite** | [https://testflight.apple.com/join/e3Q3mtsz](https://testflight.apple.com/join/e3Q3mtsz) |
-| TestFlight deep link (device) | `itms-beta://testflight.apple.com/join/e3Q3mtsz` |
-| Privacy policy | https://moegon.github.io/LearningLens/privacy/ |
-| Source & docs | https://github.com/moegon/LearningLens |
-| Local run | [How to run](#how-to-run-the-project) — scheme `LearningLensiOS` or `LearningLensMac` |
-
-**Join correctly:** Install TestFlight → open the invite on an iPhone/iPad → Accept → Install. Opening the README link only on a Mac often fails or shows “not accepting testers” until external Beta App Review completes. See [docs/codex/demo.md](docs/codex/demo.md).
-
-After the scored session, educator observation cards can launch **unscored student practice games** matched to areas that may need work (practice results never update the cards).
+Privacy policy: https://moegon.github.io/LearningLens/privacy/
 
 ---
 
 ## Session workflow
 
-```mermaid
-flowchart TD
-  A[Welcome — purpose, privacy, not a diagnosis] --> B[Pattern Pathfinder]
-  B --> C[Path Trace]
-  C --> D[Dot Tap]
-  D --> E[SessionObservationMerger]
-  E --> F[Educator view — observation cards + adaptations]
-  F --> G{Discard session}
-  G -->|Yes| H[Clear in-memory state → Welcome]
-  F -. optional educator action .-> I[POST /v1/educator-insights]
-  I --> J{OPENAI_ENABLED?}
-  J -->|No / failure| K[Deterministic local summary]
-  J -->|Yes| L[OpenAI Responses API]
-  L -->|failure| K
-```
-
-### Step by step
-
-1. **Educator starts** the session — no child login, no account, no cloud required.
-2. **Pattern Pathfinder** — learner remembers and rebuilds symbol sequences (default lengths 2–7).
-3. **Path Trace** — learner traces three seeded guide paths with finger or pointer.
-4. **Dot Tap** — learner taps successive on-screen targets across three rounds (no countdown penalty).
-5. **Educator view** — observation cards (domain, summary, evidence, caveat) plus ≤3 next-activity adaptations.
-6. **Student practice (optional)** — play short unscored games from observation cards or the practice list; results stay off the profile.
-7. **Discard** — clears in-memory session data immediately. MVP does not keep longitudinal student records.
-
-Intended setting: classrooms, learning-support sessions, and accessibility reviews where transparent task evidence matters more than a label. Target duration is roughly 10–15 minutes.
+1. Educator starts a session — no child login, no account, no network required.
+2. Learner plays the shuffled five-game Metal pack.
+3. Educator view shows evidence-linked observation cards, caveats, adaptations, and **Play practice** CTAs.
+4. Optional practice = same Metal scenes, unscored.
+5. **Discard** clears in-memory session data.
 
 ---
 
-## Observation tools (what the session measures)
+## Product posture (brief)
 
-These are **observation instruments**, not diagnostic screening tools. Each activity records only task interaction data on device.
-
-### 1. Pattern Pathfinder
-
-| | |
+| Audience | Value |
 | --- | --- |
-| **Purpose** | Pattern-memory reconstruction → visual working memory + sequencing observations |
-| **Symbols** | Circle ●, Triangle ▲, Square ■, Star ★ |
-| **Trials** | Six deterministic lengths: `[2, 3, 4, 5, 6, 7]` (seeded LCG; no immediate symbol repeats) |
-| **Presentation** | Pattern shown ~2.0s (2.5s with Reduce Motion), then hidden for reconstruction |
-| **Records** | Expected sequence, submitted sequence, positional matches, exact-match flag, error count, elapsed seconds |
+| Educators & learning-support staff | Transparent task observations + low-risk next-activity adaptations |
+| Learners | Short game-like session; no student accounts or lasting child profile |
+| Schools / privacy leads | On-device measurement; no raw media upload; non-diagnostic framing |
 
-### 2. Path Trace
+**Refused:** disability labels, emotion inference, camera / biometrics, classroom ranking, automated placement.
 
-| | |
+| Control | Behavior |
 | --- | --- |
-| **Purpose** | Follow a simple on-screen path → path-following observation (never “fine-motor disorder”) |
-| **Trials** | Three seeded polyline shapes with mild jitter on a 0–1 normalized board |
-| **Input** | Continuous finger/pointer samples along the guide |
-| **Records** | Control points, touch samples, elapsed seconds, completion ratio, mean deviation, combined accuracy |
+| Camera / mic / biometrics | Not in MVP; research path gated by ADR-0002 |
+| Raw media | Never uploaded or persisted |
+| Model payloads | Aggregate de-identified observations only (optional); no names, images, notes |
+| Scoring authority | `LearningLensCore` owns canonical cards; backend may only rephrase |
 
-### 3. Dot Tap
-
-| | |
-| --- | --- |
-| **Purpose** | Tap targets as they appear → tap-target timing observation |
-| **Trials** | Three rounds with 4, 5, then 6 seeded targets (minimum spacing) |
-| **Rules** | No punishing timeout; slow responses are still valid evidence |
-| **Records** | Per-target hit/miss, latency seconds, hit rate, median latency band |
-
-### Explicitly refused tools
-
-Ink blots / projective tests, emotion or “reaction” inference, psychiatric criteria, mental-state labels, disability screening, camera/gaze/biometric sensing, audio capture, classroom ranking, and automated placement or eligibility decisions.
+Details: [privacy](docs/governance/privacy.md) · [child safety](docs/governance/child-safety.md) · [camera ADR](docs/adr/0002-camera-sensing-safety-gate.md)
 
 ---
 
-## Rating metrics
+## How to run
 
-All scores are **bounded to \[0, 1\]** on-device. Cards show plain-language summaries and evidence—not percentiles, disability labels, or red/green risk. A domain observation is **suppressed** if that activity yields fewer than **3** completed trials.
-
-### Trial-level metrics
-
-| Tool | Metric | Formula |
-| --- | --- | --- |
-| Pattern Pathfinder | Positional accuracy | `matchingPositions / sequenceLength` |
-| Pattern Pathfinder | Exact match | `expectedSequence == submittedSequence` |
-| Pattern Pathfinder | Error count | `max(0, max(seqLen, respLen) − matchingPositions)` |
-| Pattern Pathfinder | Elapsed time | Seconds from input start → submit |
-| Path Trace | Completion ratio | Fraction of densified path points within hit radius `0.08` of any sample |
-| Path Trace | Mean deviation | Mean distance from samples to nearest path point (normalized) |
-| Path Trace | Accuracy | `0.7 × completion + 0.3 × clamp(1 − meanDeviation/hitRadius)` |
-| Dot Tap | Hit rate | `hits / targetCount` |
-| Dot Tap | Median latency | Median of response latencies (seconds) |
-| Dot Tap | Accuracy | Hit rate (latency informs evidence bands only—not a fail grade) |
-
-### Domain scores (observation cards)
-
-| Domain | Source activity | `normalizedTaskScore` | Evidence language |
-| --- | --- | --- | --- |
-| **Visual working memory** | Pattern Pathfinder | Mean positional accuracy across trials | `Matched N% of symbol positions across M trials.` |
-| **Sequencing** | Pattern Pathfinder | Exact matches ÷ trial count | Longest exactly reproduced sequence length |
-| **Path following** | Path Trace | Mean path accuracy across trials | Average path coverage % + mean deviation |
-| **Tap-target timing** | Dot Tap | Mean hit rate across rounds | Hit % + median latency band |
-
-### Summary wording thresholds
-
-| Domain | High | Mid | Lower |
-| --- | --- | --- | --- |
-| Visual working memory | score ≥ 0.80 — “most symbols…” | ≥ 0.50 — “some symbols…” | else — “longer visual patterns harder…” |
-| Sequencing | Exact-match count embedded in summary | — | — |
-| Path following | score ≥ 0.75 — “stayed close…” | ≥ 0.45 — “parts of the paths…” | else — “staying on guide paths harder…” |
-| Tap-target timing | hit rate ≥ 0.80 — “most tap targets…” | ≥ 0.50 — “some…missed others…” | else — “missed many…” |
-
-### Latency bands (Dot Tap evidence only)
-
-| Median latency | Band label |
-| --- | --- |
-| &lt; 0.8s | under 0.8s |
-| 0.8–1.6s | 0.8–1.6s |
-| ≥ 1.6s | over 1.6s |
-
-### Next-activity adaptations (≤ 3)
-
-Derived only from domains present in the session:
-
-| Domain present | When | Suggested adaptation |
-| --- | --- | --- |
-| Visual working memory | score &lt; 0.80 | Shorter visual chunks + unscored repeat |
-| Sequencing | score &lt; 0.80 | One step at a time; invite restating the order |
-| Path following | score &lt; 0.75 | Unscored practice with a wider guide line |
-| Tap-target timing | score &lt; 0.80 | Slow the pace, enlarge targets, compare hits without timing pressure |
-| (fallback) | all scores high | Repeat a comparable activity in a different setting and compare observations |
-
-Every card includes a **caveat** (timing, motor access, fatigue, setting, device). The profile disclaimer states the session is not a diagnosis or measure of ability.
-
----
-
-## How it will be used
-
-1. An educator starts a session (no child login).
-2. The learner completes Pattern Pathfinder, Path Trace, and Dot Tap.
-3. The app shows observation cards with evidence, caveats, and next-activity adaptations.
-4. Optionally, the educator requests a summary from the local backend; with OpenAI enabled it uses structured Responses API output, otherwise a labelled local summary.
-5. The educator may discard the session immediately.
-
----
-
-## How Codex helped
-
-Codex was used end-to-end for this project:
-
-- Installed and ran **BMAD v6** workflows (PRD, architecture, epics, readiness) under `docs/bmad/` and `.agents/skills/`.
-- Implemented `LearningLensCore` (activities, scoring, merger, adaptations), SwiftUI shell, and privacy-gated FastAPI insight service.
-- Authored child-safety, privacy, and camera ADRs so OpenAI integration stays observational and opt-in.
-- Kept a deterministic local summary path so the product still works when `OPENAI_ENABLED=false`.
-
----
-
-## How to run the project
-
-Requirements: Xcode 26+, Swift 6, Python 3.13+, and [`uv`](https://github.com/astral-sh/uv).
+Requirements: Xcode 26+, Swift 6, Python 3.13+, [`uv`](https://github.com/astral-sh/uv).
 
 ```sh
 make bootstrap
 make test
 open LearningLens.xcworkspace
 ```
+
+Run scheme **LearningLensiOS** or **LearningLensMac**. After `project.yml` changes: `make xcodegen`.
 
 Optional educator-insight backend:
 
@@ -243,36 +142,7 @@ cp .env.example .env
 make backend-run
 ```
 
-Without `OPENAI_API_KEY` (or with `OPENAI_ENABLED=false`), the backend returns a deterministic, clearly labelled local summary. To use OpenAI, set both `OPENAI_ENABLED=true` and `OPENAI_API_KEY` in `.env`. Never commit `.env` or API keys.
-
----
-
-## Privacy & safety at a glance
-
-| Control | Behavior |
-| --- | --- |
-| Camera / mic / biometrics | Not in MVP binary; opt-in research only behind ADR-0002 |
-| Raw media | Never uploaded or persisted |
-| Identifiers to models | No child name, image, voice, birth date, school ID, or free-form notes |
-| Scoring authority | Swift Core owns canonical observations; backend may only rephrase aggregates |
-| Language gate | Backend rejects diagnostic and emotion-claim patterns |
-| Session data | Discard clears memory; no longitudinal student records in MVP |
-
-See [privacy](docs/governance/privacy.md), [child safety](docs/governance/child-safety.md), and [camera ADR](docs/adr/0002-camera-sensing-safety-gate.md).
-
----
-
-## BUILD FOR GOOD (submission checklist)
-
-| Requirement | Status |
-| --- | --- |
-| Helps people / education / accessibility | Yes — educator observation tool for learning support |
-| Codex used throughout development | Yes — BMAD + implementation |
-| OpenAI API where it adds value | Yes — optional Responses API educator summary |
-| Public GitHub repository | https://github.com/moegon/LearningLens |
-| Demo link or video | [TestFlight join](https://testflight.apple.com/join/e3Q3mtsz) — open on device; needs Beta App Review |
-| README sections (what / who / how used / Codex / run) | This file |
-| No API keys or `.env` committed | `.env` gitignored; only `.env.example` shipped |
+Without `OPENAI_API_KEY` (or with `OPENAI_ENABLED=false`), the backend returns a labelled deterministic local summary. Never commit `.env`.
 
 ---
 
@@ -280,16 +150,14 @@ See [privacy](docs/governance/privacy.md), [child safety](docs/governance/child-
 
 | Path | Purpose |
 | --- | --- |
-| `apple/` | SwiftUI apps + `LearningLensCore` (activities, scoring, merger) |
-| `backend/` | FastAPI educator-insight service |
-| `docs/readme/` | Screenshots used in this README |
-| `docs/bmad/` | BMAD planning and implementation artifacts |
-| `docs/governance/` | Privacy and child-safety controls |
-| `docs/adr/` | Architecture decisions, including the camera safety gate |
-| `docs/codex/` | Handoff, demo, and task board |
-| `.agents/skills/` and `_bmad/` | BMAD v6.10.0 Codex installation |
+| `apple/Packages/LearningLensMetal` | Full Metal renderer + five 3D game scenes |
+| `apple/Packages/LearningLensCore` | Generators, scoring, profiles, practice recipes |
+| `apple/App` | SwiftUI shell (`MetalGameHostView`, menu, observations) |
+| `backend/` | Optional FastAPI educator-insight service |
+| `docs/governance/` | Privacy & child-safety controls |
+| `docs/bmad/` | PRD / architecture |
 
-See [the implementation handoff](docs/codex/handoff.md) before extending the product.
+Architecture sketch: [docs/bmad/planning-artifacts/architecture.md](docs/bmad/planning-artifacts/architecture.md)
 
 ## License
 
